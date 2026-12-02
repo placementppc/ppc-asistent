@@ -52,7 +52,11 @@ def build_client():
         "login_customer_id": cfg[px + "LOGIN_CUSTOMER_ID"].replace("-", ""),
         "use_proto_plus": True,
     }
-    return GoogleAdsClient.load_from_dict(config)
+    # Velké dávky se nanečisto ověřují jen na vzorku (kvóta Google počítá i validate_only),
+    # viz overeni_vzorkem.py.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from overeni_vzorkem import obal_klienta
+    return obal_klienta(GoogleAdsClient.load_from_dict(config))
 
 
 def normalize_cid(customer_id: str, nda_kind: str = "any") -> str:
